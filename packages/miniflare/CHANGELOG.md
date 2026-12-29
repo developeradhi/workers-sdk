@@ -1,5 +1,30 @@
 # miniflare
 
+## 5.20261223.0
+
+### Patch Changes
+
+- [#17866](https://github.com/cloudflare/workers-sdk/pull/17866) [`acc1aba`](https://github.com/cloudflare/workers-sdk/commit/acc1aba9c1f0515ade1b228ed4c7f6ad8480c539) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update `DEFAULT_COMPAT_DATE` to 2026-12-23
+  
+  Use the bundled workerd release's compatibility date by default when scaffolding new projects or when no compatibility date is configured.
+
+- [#17866](https://github.com/cloudflare/workers-sdk/pull/17866) [`acc1aba`](https://github.com/cloudflare/workers-sdk/commit/acc1aba9c1f0515ade1b228ed4c7f6ad8480c539) Thanks [@dependabot](https://github.com/apps/dependabot)! - Update dependencies of "miniflare", "wrangler"
+  
+  The following dependency versions have been updated:
+  
+  | Dependency                | From         | To           |
+  | ------------------------- | ------------ | ------------ |
+  | @cloudflare/workers-types | 5.20261217.1 | 5.20261223.1 |
+  | workerd                   | 1.20261217.1 | 1.20261223.1 |
+
+- [#17895](https://github.com/cloudflare/workers-sdk/pull/17895) [`9ef6f5f`](https://github.com/cloudflare/workers-sdk/commit/9ef6f5f5aa3176c5ce3800724f1affce6029d5cc) Thanks [@danlapid](https://github.com/danlapid)! - Don't report an error when the runtime stops while the inspector proxy is still connecting to it
+  
+  Disposing or reloading Miniflare right after it became ready could log `connect ECONNREFUSED`, because the inspector proxy's connection to the runtime was still being made when the runtime stopped.
+
+- [#17794](https://github.com/cloudflare/workers-sdk/pull/17794) [`f6b0459`](https://github.com/cloudflare/workers-sdk/commit/f6b0459f8873115869248c14c3f6e3ddee627322) Thanks [@workers-devprod](https://github.com/workers-devprod)! - Handle errors on the inspector proxy's connection to the runtime
+  
+  The inspector proxy now handles errors on its WebSocket to the runtime, such as a connection reset as the runtime shuts down, instead of letting them surface as an uncaught exception.
+
 ## 5.20261217.1
 
 ### Minor Changes
